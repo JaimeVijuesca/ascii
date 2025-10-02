@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor ASCII - Texto e Imágenes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Conversor ASCII</h1>
+            <p>Convierte texto e imágenes en arte ASCII</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('text')">Texto a ASCII</button>
+            <button class="tab-button" onclick="switchTab('image')">Imagen a ASCII</button>
+        </div>
+
+        <!-- Tab de Texto a ASCII -->
+        <div id="text-tab" class="tab-content active">
+            <div class="input-section">
+                <h2>Convertir Texto a ASCII Art</h2>
+                <input type="text" id="text-input" placeholder="Escribe tu texto aquí..." maxlength="20">
+                <div class="font-selector">
+                    <label for="font-select">Estilo de fuente:</label>
+                    <select id="font-select">
+                        <option value="standard">Estándar</option>
+                        <option value="big">Grande</option>
+                        <option value="small">Pequeño</option>
+                        <option value="block">Bloques</option>
+                    </select>
+                </div>
+                <button id="convert-text-btn">Convertir Texto</button>
+            </div>
+            
+            <div class="output-section">
+                <h3>Resultado ASCII:</h3>
+                <pre id="text-output" class="ascii-output"></pre>
+                <button id="copy-text-btn" class="copy-btn" onclick="copyToClipboard('text-output')">Copiar</button>
+            </div>
+        </div>
+
+        <!-- Tab de Imagen a ASCII -->
+        <div id="image-tab" class="tab-content">
+            <div class="input-section">
+                <h2>Convertir Imagen a ASCII Art</h2>
+                <div class="file-upload">
+                    <input type="file" id="image-input" accept="image/*">
+                    <label for="image-input" class="upload-label">
+                        📁 Seleccionar Imagen
+                    </label>
+                </div>
+                
+                <div class="image-controls">
+                    <div class="control-group">
+                        <label for="width-slider">Ancho (caracteres):</label>
+                        <input type="range" id="width-slider" min="20" max="150" value="80">
+                        <span id="width-value">80</span>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="contrast-slider">Contraste:</label>
+                        <input type="range" id="contrast-slider" min="0.5" max="2" step="0.1" value="1">
+                        <span id="contrast-value">1.0</span>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="charset-select">Conjunto de caracteres:</label>
+                        <select id="charset-select">
+                            <option value="standard">Estándar (@%#*+=-:. )</option>
+                            <option value="simple">Simple (█▓▒░  )</option>
+                            <option value="detailed">Detallado ($@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\|()1{}[]?-_+~<>i!lI;:,\"^`'. )</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="convert-image-btn">Convertir Imagen</button>
+            </div>
+            
+            <div class="preview-section">
+                <canvas id="preview-canvas" style="display: none;"></canvas>
+                <img id="preview-image" style="display: none;" alt="Vista previa">
+            </div>
+            
+            <div class="output-section">
+                <h3>Resultado ASCII:</h3>
+                <pre id="image-output" class="ascii-output"></pre>
+                <button id="copy-image-btn" class="copy-btn" onclick="copyToClipboard('image-output')">Copiar</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Conversor ASCII - Creado con ❤️</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
